@@ -1,0 +1,100 @@
+[tool.poetry]
+name = "zimply"
+version = "1.1.4"
+description = "ZIMply is an easy to use, offline reader for Wikipedia - as well as other ZIM files - which provides access to them through any ordinary browser."
+authors = ["Kim Bauters <kim.bauters@gmail.com>"]
+license = "MIT"
+readme = "README.rst"
+homepage = "https://github.com/kimbauters/ZIMply"
+repository = "https://github.com/kimbauters/ZIMply"
+keywords = ["zim", "wiki", "wikipedia"]
+classifiers = [
+    "Programming Language :: Python :: 3.4",
+    "Programming Language :: Python :: 3.5",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Development Status :: 5 - Production/Stable",
+]
+packages = [{include = "zimply"}]
+include = ["zimply/template.html"]
+
+[tool.poetry.dependencies]
+python = ">=3.4,<4.0"
+gevent = ">=1.1.1"
+falcon = ">=1.0.0"
+mako = ">=1.0.3"
+zstandard = ">=0.14.1"
+
+[tool.poetry.group.test.dependencies]
+pytest = ">=3.0.0,<8.0.0"
+pytest-cov = ">=2.5.0,<5.0.0"
+pytest-mock = ">=1.6.0,<4.0.0"
+
+# Poetry scripts are not needed since we can use 'poetry run pytest' directly
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=zimply",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+    "-v",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow-running tests",
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["zimply"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/*_test.py",
+    "*/conftest.py",
+    "*/.venv/*",
+    "*/venv/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
